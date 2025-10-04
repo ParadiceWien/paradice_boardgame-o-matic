@@ -151,11 +151,11 @@ function createInitialCustomPositionButtons() {
                   : obj.arButtonLabels[positionIndex];
                node.setAttribute(
                   "alt",
-                  `${TEXT_ANSWER_PARTY}: ${nodeTitleAndAltText}`
+                  `${TEXT_ANSWER_GAME}: ${nodeTitleAndAltText}`
                );
                node.setAttribute(
                   "title",
-                  `${TEXT_ANSWER_PARTY}: ${nodeTitleAndAltText}`
+                  `${TEXT_ANSWER_GAME}: ${nodeTitleAndAltText}`
                );
             }
          });

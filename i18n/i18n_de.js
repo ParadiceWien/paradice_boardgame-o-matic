@@ -1,4 +1,19 @@
-// DEUTSCHE TEXTE http://www.mat-o-wahl.de
+// DEUTSCHE TEXTE https://paradice.info
+
+// GLOBAL ATTRIBUTES
+const PAGE_TITLE = "Brettspiel-O-Mat (beta)"
+const MAIN_LOGO_TITLE = "Brettspiel-O-Mat Logo" // This is just used for the title attribute of the image, it is not displayed
+const MAIN_LOGO_TEXT_HTML = "Paradice<br><span class='stretch-text-de'>Brettspiel-O-Mat</span>&nbsp;"
+const META_DESCRIPTION = "Beantworte die kurzen Fragen und lass dir vom Matching-Algorithmus deine persönlichen Spiele-Highlights verraten!"
+const TEXT_INFO_BOX = "Alle Infos findest du unter <a href='https://brettspiel-o-mat.de/#faq' target='_blank'>https://brettspiel-o-mat.de/#faq</a>"
+const TEXT_INFO_FILTER = "Setze Filter, um präzisere Ergebnisse zu bekommen.";
+const TEXT_INFO_PLAYER_COUNT_DESCRIPTION = "Alle Spiele, die mit keiner der ausgewählten Spieler:innenzahlen spielbar sind, werden ausgeblendet.";
+const TEXT_PLAYER_COUNT = "Spieler:innenanzahl";
+
+// WELCOME PAGE
+const START_PAGE_HEADLINE = "Brettspiel-O-Mat"
+const START_PAGE_SUBLINE = "Spielerisch passende Brettspiele finden"
+const START_PAGE_DESCRIPTION = "Beantworte die kurzen Fragen, um herauszufinden, welche Spiele aus der Datenbank am besten zu deinen Vorlieben passen."
 
 // Buttons
 const TEXT_START = "Los geht's!";
@@ -14,6 +29,76 @@ const ICON_SKIPPED = "Egal";
 const TEXT_SKIPPED = "Egal";
 const ICON_NO_DATA = "&ndash;";
 const TEXT_NO_DATA = "&ndash;";
+
+/*
+    #############################
+    ### QUESTIONNAIRE SECTION ###
+    #############################
+*/
+// #1
+const BUTTON_LABELS_QUESTION_No1 = [
+    "Super einfach",
+    "Einstiegsfreundlich",
+    "Moderat",
+    "Fortgeschritten",
+    "Für Expert:innen"
+];
+// #2
+const BUTTON_LABELS_QUESTION_No2 = [
+   "Bis zu 45&nbsp;min",
+   "45&nbsp;&ndash;&nbsp;90&nbsp;min",
+   "90&nbsp;&ndash;&nbsp;120&nbsp;min",
+   "120&nbsp;&ndash;&nbsp;180&nbsp;min",
+   "Mehr als 180&nbsp;min",
+];
+const BUTTON_ALT_TEXTS_QUESTION_No2 = [
+  "Bis zu 45 min",
+  "45 - 90 min",
+  "90 - 120 min",
+  "120 - 180 min",
+  "Mehr als 180 min",
+];
+// #3
+const BUTTON_LABELS_QUESTION_No3 = [
+   "Kooperativ<br><small>(Alle zusammen gegen das Spiel)</small>",
+   "Team-basiert / semi-kooperativ<br><small>(Team vs. Team oder eine:r vs. alle)</small>",
+   "Kompetitiv<br><small>(Alle gegen alle)</small>",
+];
+const BUTTON_ALT_TEXTS_QUESTION_No3 = ["Kooperativ", "Team-basiert", "Kompetitiv"];
+// #4
+const BUTTON_LABELS_QUESTION_No4 = [
+   "Geringes Konflikt-Level",
+   "Moderates Konflikt-Level",
+   "Hohes Konflikt-Level"
+];
+const DISCLAIMER_QUESTION_No4 = "Du hast angegeben, dass du kooperative Spiele bevorzugst. Bitte beantworte (oder überspringe) dennoch diese Frage in Hinblick auf kompetitive und team-basierte Spiele.";
+// #5
+const BUTTON_LABELS_QUESTION_No5 = [
+   "Kein Text",
+   "Wenig Text",
+   "Etwas Text",
+   "Viel Text",
+   "Extrem viel Text"
+]
+// #6
+const BUTTON_LABELS_QUESTION_No6 = [
+    "≤ 2 Jahre alt",
+    "3 - 5 Jahre alt",
+    "5 - 10 Jahre alt",
+    "10 - 20 Jahre alt",
+    "> 20 Jahre alt"
+];
+const BUTTON_ALT_TEXTS_QUESTION_No6 = [
+    "Weniger als 3 Jahre alt",
+    "3 - 5 Jahre alt",
+    "5 - 10 Jahre alt",
+    "10 - 20 Jahre alt",
+    "Mehr als 20 Jahre alt"
+];
+
+
+// not nice, but the labels/translations shouldn't have any dependencies to other files
+const privacyExternalPageLink = "https://www.paradice.wien/datenschutz";
 
 // Statistic
 const TEXT_ALLOW_STATISTIC_TITLE = "Before you see your results...";
@@ -47,10 +132,10 @@ const TEXT_LINK_TO_EXTERNAL_PAGE =
 const TEXT_FINETUNING_HEADING = "Finetuning";
 const TEXT_FINETUNING_SUBHEADING =
    "<ul style='text-align: left; font-size: 80%;'><li>Ändere deine Antworten und Gewichtungen</li><li>Schau dir die Werte deiner Brettspiel-Matches zu den Fragen an</li></ul>";
-const TEXT_SHOW_PARTY_DESCRIPTION = `<i class='bx bx-chevron-right bx-sm' ></i> Details`;
-const TEXT_HIDE_PARTY_DESCRIPTION = `<i class='bx bx-chevron-down bx-sm' ></i> Details`;
-const TEXT_SHOW_PARTY_ANSWERS = `<i class='bx bx-chevron-right bx-sm' ></i> Antworten`;
-const TEXT_HIDE_PARTY_ANSWERS = `<i class='bx bx-chevron-down bx-sm' ></i> Antworten`;
+const TEXT_SHOW_GAME_DESCRIPTION = `<i class='bx bx-chevron-right bx-sm' ></i> Details`;
+const TEXT_HIDE_GAME_DESCRIPTION = `<i class='bx bx-chevron-down bx-sm' ></i> Details`;
+const TEXT_SHOW_GAME_ANSWERS = `<i class='bx bx-chevron-right bx-sm' ></i> Antworten`;
+const TEXT_HIDE_GAME_ANSWERS = `<i class='bx bx-chevron-down bx-sm' ></i> Antworten`;
 const TEXT_SHOW_THESIS_ANSWERS =
    "<i class='bx bx-chevron-right bx-sm' ></i> Werte der Brettspiele";
 const TEXT_HIDE_THESIS_ANSWERS =
@@ -65,11 +150,11 @@ const TEXT_INFO_HEADING =
 const TEXT_INFO_SUBHEADING = "";
 // The following words may be used as ALT-Text or headers on the results-page
 const TEXT_QUESTION = "Frage";
-const TEXT_POSITION_PARTY = "Wert des Spiels";
-const TEXT_ANSWER_PARTY = "Wert des Spiels";
+const TEXT_POSITION_GAME = "Wert des Spiels";
+const TEXT_ANSWER_GAME = "Wert des Spiels";
 const TEXT_ANSWER_USER = "Du";
 const TEXT_IMAGE = "Bild";
-const TEXT_PARTY = "Brettspiel";
+const TEXT_GAME = "Brettspiel";
 const TEXT_ANSWER_NORMAL = "Frage ist einfach gewichtet";
 const TEXT_ANSWER_DOUBLE = "Frage ist doppelt gewichtet";
 

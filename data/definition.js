@@ -1,16 +1,6 @@
-// Defines which i18n/i18n_xx.js file is used
-const language = "de";
-
 // This is the central configuration file of the Boardgame-O-Matic
 // If possible, all adjustments should be made through variables in this file
 
-const title =
-   language === "de" ? "Brettspiel-O-Mat (beta)" : "BoardGame-O-Matic (beta)";
-
-const metaDescription =
-   language === "de"
-      ? "Beantworte die kurzen Fragen und lass dir vom Matching-Algorithmus deine persönlichen Spiele-Highlights verraten!"
-      : "Answer the short questions and let the matching algorithm suggest your personal game highlights!";
 
 // Separator used in CSV files
 const separator = ";";
@@ -46,31 +36,10 @@ const matomoSiteId = "";
 // Logo in top left corner for branding (not recommended if embedded as iframe)
 const showMainLogoInTopLeftCorner = true;
 const mainLogoPath = "./Paradice_Logo.png";
-const mainLogoWriting =
-   language === "de"
-      ? "Paradice<br><span class='stretch-text-de'>Brettspiel-O-Mat</span>&nbsp;"
-      : "Paradice<br><span class='stretch-text-en'>Boardgame-O-Matic</span>&nbsp;";
 
-const mainLogoHref =
-   language === "de"
-      ? "https://paradice.wien"
-      : "https://paradice.wien"; // The link opens in a new tab
-const mainLogoTitle =
-   language === "de" ? "Brettspiel-O-Mat Logo" : "BoardGame-O-Matic Logo"; // This is just used for the title attribute of the image, it is not displayed
 
 // Welcome and info screen before the first question
-const descriptionShowOnStart = true;
-// The title of the page, which is displayed in the browser tab, must be changed directly in the index.html (<title> and meta property "og:title")
-const descriptionHeading1 =
-   language === "de" ? "Brettspiel-O-Mat" : "BoardGame-O-Matic";
-const descriptionHeading2 =
-   language === "de"
-      ? "Spielerisch passende Brettspiele finden"
-      : "Find your matching board games";
-const descriptionExplanation =
-   language === "de"
-      ? "Beantworte die kurzen Fragen, um herauszufinden, welche Spiele aus der Datenbank am besten zu deinen Vorlieben passen."
-      : "Answer the short questions to find out which board games of our collection best match your preferences.";
+const showDescriptionOnStart = true;
 
 // Right to left slide animations when a new question is shown - OR - immediate cuts
 const animateQuestionsCard = true;
@@ -85,11 +54,6 @@ const showQuestionNumberOnCard = false;
 
 // Optional box with info icon and text, displayed on results page between headings and results table
 const showInfoBoxAboveResultsShortTable = true;
-const textInfoBox =
-   language === "de"
-      ? "Alle Infos findest du unter <a href='https://brettspiel-o-mat.de/#faq' target='_blank'>https://brettspiel-o-mat.de/#faq</a>"
-      : "Find all information under <a href='https://boardgame-o-matic.com/#faq' target='_blank'>https://boardgame-o-matic.com/#faq</a>";
-// "This demo tool is not based on a real board game collection. Instead, the matching simply uses the BoardGameGeek Top 200 games (as of March 2024).";
 
 // Save anonymous data about how users answered the questions and which results they got?
 // If active, users see a modal before they get their results, asking them for permission (opt-in)
@@ -106,8 +70,7 @@ const aboutLink = "https://brettspiel-o-mat.de/#faq";
 const imprintLink = "https://www.paradice.wien/impressum";
 
 // See comment to imprintLink
-const privacyExternalPageLink =
-   "https://www.paradice.wien/datenschutz";
+// this was moved to the i18n files as there is a reference in the 'Statistic' labels
 
 // Instead of linking to a privacy policy page, you can also create on
 // If privacyExternalPageLink is falsy, the privacy button will open open a full screen modal
@@ -223,23 +186,7 @@ if (isActivated("addon_custom_voting_buttons.js")) {
    CUSTOM_POSITION_BUTTONS = [
       {
          questionNr: 1,
-
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "Super einfach",
-                    "Einstiegsfreundlich",
-                    "Moderat",
-                    "Fortgeschritten",
-                    "Für Expert:innen",
-                 ]
-               : [
-                    "Super easy",
-                    "Beginner-friendly",
-                    "Moderate",
-                    "Advanced",
-                    "For experts",
-                 ],
+         arButtonLabels: BUTTON_LABELS_QUESTION_No1,
          arButtonAltTexts: null,
          arPositionIcons: null,
          arPositionValues: [2, 1, 0, -1, -2],
@@ -248,38 +195,8 @@ if (isActivated("addon_custom_voting_buttons.js")) {
       },
       {
          questionNr: 2,
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "Bis zu 45&nbsp;min",
-                    "45&nbsp;&ndash;&nbsp;90&nbsp;min",
-                    "90&nbsp;&ndash;&nbsp;120&nbsp;min",
-                    "120&nbsp;&ndash;&nbsp;180&nbsp;min",
-                    "Mehr als 180&nbsp;min",
-                 ]
-               : [
-                    "Up to 45&nbsp;min",
-                    "45&nbsp;&ndash;&nbsp;90&nbsp;min",
-                    "90&nbsp;&ndash;&nbsp;120&nbsp;min",
-                    "120&nbsp;&ndash;&nbsp;180&nbsp;min",
-                    "More than 180&nbsp;min",
-                 ],
-         arButtonAltTexts:
-            language === "de"
-               ? [
-                    "Bis zu 45 min",
-                    "45 - 90 min",
-                    "90 - 120 min",
-                    "120 - 180 min",
-                    "Mehr als 180 min",
-                 ]
-               : [
-                    "Up to 45 min",
-                    "45 - 90 min",
-                    "90 - 120 min",
-                    "120 - 180 min",
-                    "More than 180 min",
-                 ],
+         arButtonLabels: BUTTON_LABELS_QUESTION_No2,
+         arButtonAltTexts: BUTTON_ALT_TEXTS_QUESTION_No2,
          arPositionIcons: [
             "<&nbsp;45&prime;",
             "45&prime;&nbsp;- 90&prime;",
@@ -294,22 +211,8 @@ if (isActivated("addon_custom_voting_buttons.js")) {
       {
          questionNr: 3,
          arPositionValues: [1, 0, -1],
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "Kooperativ<br><small>(Alle zusammen gegen das Spiel)</small>",
-                    "Team-basiert / semi-kooperativ<br><small>(Team vs. Team oder eine:r vs. alle)</small>",
-                    "Kompetitiv<br><small>(Alle gegen alle)</small>",
-                 ]
-               : [
-                    "Cooperative<br><small>(All together against the game)</small>",
-                    "Team-based / Semi-cooperative<br><small>(In teams against each other or 1 vs all)</small>",
-                    "Competitive<br><small>(All against all)</small>",
-                 ],
-         arButtonAltTexts:
-            language === "de"
-               ? ["Kooperativ", "Team-basiert", "Kompetitiv"]
-               : ["Cooperative", "Team-based", "Competitive"],
+         arButtonLabels: BUTTON_LABELS_QUESTION_No3,
+         arButtonAltTexts: BUTTON_ALT_TEXTS_QUESTION_No3,
          arPositionIcons:
             language === "de"
                ? ["Kooperativ", "Team-basiert", "Kompe&shy;titiv"]
@@ -319,56 +222,19 @@ if (isActivated("addon_custom_voting_buttons.js")) {
          questionNr: 4,
          arPositionValues: [1, 0, -1],
 
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "Geringes Konflikt-Level",
-                    "Moderates Konflikt-Level",
-                    "Hohes Konflikt-Level",
-                 ]
-               : [
-                    "Low conflict level",
-                    "Moderate conflict level",
-                    "High conflict level",
-                 ],
-
+         arButtonLabels: BUTTON_LABELS_QUESTION_No4,
          arButtonAltTexts: null,
          arPositionIcons:
             language === "de"
                ? ["Wenig Konflikt", "Moderater Konflikt", "Hoher Konflikt"]
                : ["Little conflict", "Medium conflict", "High conflict"],
          // Disclaimer is only displayed if answer to previous question was "Cooperative"
-         disclaimer:
-            language === "de"
-               ? "Du hast angegeben, dass du kooperative Spiele bevorzugst. Bitte beantworte (oder überspringe) dennoch diese Frage in Hinblick auf kompetitive und team-basierte Spiele."
-               : "You just indicated that you prefer cooperative games. Nevertheless, please answer (or skip) this question with regards to competitive and team-based games.",
+         disclaimer: DISCLAIMER_QUESTION_No4,
       },
       {
          questionNr: 5,
          arPositionValues: [2, 1, 0, -1, -2],
-         arButtonLabels: [
-            "No text",
-            "Little text",
-            "Some text",
-            "Lots of text",
-            "Massive text",
-         ],
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "Kein Text",
-                    "Wenig Text",
-                    "Etwas Text",
-                    "Viel Text",
-                    "Extrem viel Text",
-                 ]
-               : [
-                    "No text",
-                    "Little text",
-                    "Some text",
-                    "Lots of text",
-                    "Massive text",
-                 ],
+         arButtonLabels: BUTTON_LABELS_QUESTION_No5,
          arButtonAltTexts: null,
          arPositionIcons: null,
          isYesOrDontCareQuestion: true,
@@ -382,40 +248,9 @@ if (isActivated("addon_custom_voting_buttons.js")) {
       {
          questionNr: 6,
          arPositionValues: [2, 1, 0, -1, -2],
-         arButtonLabels:
-            language === "de"
-               ? [
-                    "≤ 2 Jahre alt",
-                    "3 - 5 Jahre alt",
-                    "5 - 10 Jahre alt",
-                    "10 - 20 Jahre alt",
-                    "> 20 Jahre alt",
-                 ]
-               : [
-                    "≤ 2 years old",
-                    "3 - 5 years old",
-                    "5 - 10 years old",
-                    "10 - 20 years old",
-                    "> 20 years old",
-                 ],
+         arButtonLabels: BUTTON_LABELS_QUESTION_No6,
 
-         arButtonAltTexts:
-            language === "de"
-               ? [
-                    "Weniger als 3 Jahre alt",
-                    "3 - 5 Jahre alt",
-                    "5 - 10 Jahre alt",
-                    "10 - 20 Jahre alt",
-                    "Mehr als 20 Jahre alt",
-                 ]
-               : [
-                    "Less than 3 years old",
-                    "3 - 5 years old",
-                    "5 - 10 years old",
-                    "10 - 20 years old",
-                    "More than 20 years old",
-                 ],
-
+         arButtonAltTexts: BUTTON_ALT_TEXTS_QUESTION_No6,
          arPositionIcons: null,
          isYesOrDontCareQuestion: true,
          buttonTextAndIconLabelForYes:
@@ -430,13 +265,10 @@ if (isActivated("addon_custom_voting_buttons.js")) {
 
 if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
    TEXT_FILTERS_HEADING = language === "de" ? "Filter" : "Filters";
-   TEXT_FILTERS_SUBHEADING =
-      language === "de"
-         ? "Setze Filter, um präzisere Ergebnisse zu bekommen."
-         : "Set filters to get more precise suggestions.";
+   TEXT_FILTERS_SUBHEADING = TEXT_INFO_FILTER;
    HIGHLIGHT_FILTER_ICON = true;
    FILTERS = [
-      /* 
+      /*
   Global keys:
     * internalName::string (required, must be unique)
 
@@ -451,14 +283,14 @@ if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
       * isWanted::bool (optional; default: false)
       * cardHeading::string (required, if "isWanted: true")
       * cardBody::string (required, if "isWanted: true")
-  
+
   "input-datalist"
     * label::string (optional)
     * datalist::array:string (required)
     * placeholder::string (required)
     * textButtonSubmit::string (required, if "displayInSharedModal: false" or undefined)
     * errorMessage::string (required)
-  
+
   "distance" (note: only works with kilometres)
     * label::string (optional)
     * datalist::object (required)
@@ -471,7 +303,7 @@ if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
     * errorMessageNoLocation::string (required)
     * errorMessageWrongLocation::string (required)
     * errorMessageDistance::string (required)
-  
+
   "checkbox-list"
     * heading::string (optional, but highly recommended)
     * options::object (required)
@@ -482,7 +314,7 @@ if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
     * checkedMeansExcluded::bool (optional; default: false)
     * textButtonSubmit::string (required, if "displayInSharedModal: false" or undefined)
     * errorMessage::string (required)
-  
+
   "single-checkbox"
     * heading::string (optional)
     * label::string (required)
@@ -522,10 +354,7 @@ if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
          internalName: "player-number",
          type: "checkbox-list",
          icon: "bxs-group",
-         description:
-            language === "de"
-               ? "Alle Spiele, die mit keiner der ausgewählten Spieler:innenzahlen spielbar sind, werden ausgeblendet."
-               : "All games that cannot be played with any of the selected player numbers are hidden.",
+         description: TEXT_INFO_PLAYER_COUNT_DESCRIPTION,
          options: [
             {label: "Solo", value: "1"},
             {label: "2", value: "2"},
@@ -539,19 +368,17 @@ if (addons.some((item) => item.includes("extras/addon_filter_results.js"))) {
          checkedMeansExcluded: false,
          displayInCollapsibleSection: {
             isWanted: true,
-            heading:
-               language === "de" ? "Spieler:innenanzahl" : "Player number",
+            heading: TEXT_PLAYER_COUNT,
          },
 
          displayFilterValuesInResultDetails: {
             isWanted: true,
-            label: language === "de" ? "Spieler:innenanzahl" : "Player number",
+            label: TEXT_PLAYER_COUNT,
             bulletList: false,
          },
          setAtStart: {
             isWanted: true,
-            cardHeading:
-               language === "de" ? "Spieler:innenanzahl" : "Number of players",
+            cardHeading: TEXT_PLAYER_COUNT,
             cardBody:
                language === "de"
                   ? "Zu wievielt wollt ihr spielen?"

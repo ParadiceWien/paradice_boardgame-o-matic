@@ -82,9 +82,9 @@ function fnTestShowAll()
 		"intParties",
 		"intPartyLogosImgWidth", 
 		"intPartyLogosImgHeight", 
-		"descriptionShowOnStart",
-		"descriptionHeading1",
-		"descriptionHeading2",
+		"showDescriptionOnStart",
+		"startPageHeadline",
+		"startPageSubline",
 		"descriptionExplanation",
 		"imprintLink",
 		"imprintGeneral",
@@ -133,11 +133,11 @@ function fnTestShowAll()
 
 	// BESCHREIBUNG (allgemein) - DESCRIPTION (generally)
 
-	$("#testExplanation").append("<b>1. Überschrift / Heading:</b> "+descriptionHeading1)
+	$("#testExplanation").append("<b>1. Überschrift / Heading:</b> "+ START_PAGE_HEADLINE)
 		.append("<br />")
-		.append("<br /> <b>2. Überschrift / Heading:</b> "+descriptionHeading2)
+		.append("<br /> <b>2. Überschrift / Heading:</b> "+ START_PAGE_SUBLINE)
 		.append("<br />")
-		.append("<br /> <b> Beschreibender Text / Description:</b> "+descriptionExplanation);
+		.append("<br /> <b> Beschreibender Text / Description:</b> "+ START_PAGE_DESCRIPTION);
 
 
 	// FRAGEN an die PARTEIEN - QUESTIONS to the parties

@@ -1,4 +1,4 @@
-// OUTPUT.JS http://www.mat-o-wahl.de
+// OUTPUT.JS https://paradice.info, originally http://www.mat-o-wahl.de
 // Output of information / Ausgabe der Informationen
 // License: GPL 3
 // Mathias Steudtner http://www.medienvilla.com
@@ -6,16 +6,16 @@
 
 function fnStart() {
    document.querySelector("html").setAttribute("lang", language);
-   document.querySelector("title").textContent = title;
+   document.querySelector("title").textContent = PAGE_TITLE;
    document
       .querySelector("[property='og:title']")
-      .setAttribute("content", title);
+      .setAttribute("content", PAGE_TITLE);
    document
       .querySelector("[property='og:description']")
-      .setAttribute("content", metaDescription);
+      .setAttribute("content", META_DESCRIPTION);
    document
       .querySelector("[name='description']")
-      .setAttribute("content", metaDescription);
+      .setAttribute("content", META_DESCRIPTION);
    document
       .querySelector("[name='language']")
       .setAttribute("content", language);
@@ -27,9 +27,9 @@ function fnStart() {
 
    // 1. Bereich -  Überschriften, Erklärung zur Wahl
    // sectionDescription
-   $("#descriptionHeading1").empty().append(`<h1>${descriptionHeading1}</h1>`);
-   $("#descriptionHeading2").empty().append(`<h2>${descriptionHeading2}</h2>`);
-   $("#descriptionExplanation").empty().append(descriptionExplanation);
+   $("#startPageHeadline").empty().append(`<h1>${START_PAGE_HEADLINE}</h1>`);
+   $("#startPageSubline").empty().append(`<h2>${START_PAGE_SUBLINE}</h2>`);
+   $("#descriptionExplanation").empty().append(START_PAGE_DESCRIPTION);
    $("#descriptionButtonStart").html(TEXT_START);
    $("#descriptionAddonTop").empty();
    $("#descriptionAddonBottom").empty();
@@ -126,11 +126,11 @@ function fnStart() {
    // (b) Antworten der Parteien und Partei-Informationen
    fnReadCsv(`data/${fileAnswers}`, fnReadPositions);
 
-   // Wenn "descriptionShowOnStart = 0" in DEFINITION.JS, dann gleich die Fragen anzeigen
-   if (!descriptionShowOnStart) {
+   // Wenn "showDescriptionOnStart = 0" in DEFINITION.JS, dann gleich die Fragen anzeigen
+   if (!showDescriptionOnStart) {
       // Das System ist am Anfang noch nicht fertig geladen. Deshalb müssen wir einen Moment warten. :(
-      $("#descriptionHeading1").empty().append("<h1>Loading / Lädt</h1>");
-      $("#descriptionHeading2")
+      $("#startPageHeadline").empty().append("<h1>Loading / Lädt</h1>");
+      $("#startPageSubline")
          .empty()
          .append("<h2>Please wait a moment / Bitte einen Moment warten</h2>");
 
@@ -155,7 +155,7 @@ function fnStart() {
 // Ausblenden der Willkommensmeldung (#sectionDescription)
 // und direkt in die Fragen gehen
 // neu ab v.0.6
-// Aufruf aus fnStart() wenn "descriptionShowOnStart = 0" ODER beim Klick auf Start-Button
+// Aufruf aus fnStart() wenn "showDescriptionOnStart = 0" ODER beim Klick auf Start-Button
 function fnHideWelcomeMessage() {
    document.querySelector("#restart").classList.remove("d-none");
    fnShowQuestionNumber(-1);
@@ -575,7 +575,7 @@ function addContentToResultsTab() {
       <br /> 
       <button type="button" class="btn btn-sm btn-secondary flex-center" 
         id="resultsShortPartyDescriptionButton${partyNum}">
-        ${TEXT_SHOW_PARTY_DESCRIPTION}</button>
+        ${TEXT_SHOW_GAME_DESCRIPTION}</button>
   </div> 
   <div class='col col-12 col-md-4' role='cell'>
       <div class='progress'>
@@ -611,7 +611,7 @@ function addContentToResultsTab() {
       if (!HIDE_TABLE_resultsByPartyAnswers) {
          tableContentResultsShort += `<div style='text-align: center; width: 100%;'>
   <button id='resultsByPartyAnswers${partyNum}collapse' class='nonexpanded btn btn-sm btn-outline-secondary flex-center' type='button'>
-      ${TEXT_SHOW_PARTY_ANSWERS}
+      ${TEXT_SHOW_GAME_ANSWERS}
   </button>
   <span id='resultsByPartyAnswersToQuestion${partyNum}'> <!-- Hilfs-SPAN für Textfilter -->
       <div class='row border rounded'>
@@ -671,7 +671,7 @@ function addContentToResultsTab() {
 
             tableContentResultsShort += `<div class='col col-4 col-md-2' id='partyPositionContainer${modulo}' role='cell'>
                     <button type='button' class='btn ${positionButton} partyPositionToQuestion${modulo} btn-sm' disabled data-value="${arPartyPositions[j]}"
-                            alt='${TEXT_ANSWER_PARTY} : ${positionText}' title='${TEXT_ANSWER_PARTY} : ${positionText}'>
+                            alt='${TEXT_ANSWER_GAME} : ${positionText}' title='${TEXT_ANSWER_GAME} : ${positionText}'>
                         ${positionIcon}
                     </button>
                 </div>
@@ -707,9 +707,9 @@ function addContentToResultsTab() {
             btnShowAnswersOfThisParty.classList.toggle("expanded");
             btnShowAnswersOfThisParty.classList.toggle("nonexpanded");
             if (btnShowAnswersOfThisParty.classList.contains("expanded")) {
-               btnShowAnswersOfThisParty.innerHTML = TEXT_HIDE_PARTY_ANSWERS;
+               btnShowAnswersOfThisParty.innerHTML = TEXT_HIDE_GAME_ANSWERS;
             } else {
-               btnShowAnswersOfThisParty.innerHTML = TEXT_SHOW_PARTY_ANSWERS;
+               btnShowAnswersOfThisParty.innerHTML = TEXT_SHOW_GAME_ANSWERS;
             }
          });
       }
@@ -774,9 +774,9 @@ function addContentToResultsTab() {
          $(`#resultsShortPartyDetails${i}`).toggle(450);
          btnExpandDetails.classList.toggle("expanded");
          if (btnExpandDetails.classList.contains("expanded")) {
-            btnExpandDetails.innerHTML = TEXT_HIDE_PARTY_DESCRIPTION; // MINUS
+            btnExpandDetails.innerHTML = TEXT_HIDE_GAME_DESCRIPTION; // MINUS
          } else {
-            btnExpandDetails.innerHTML = TEXT_SHOW_PARTY_DESCRIPTION; // PLUS
+            btnExpandDetails.innerHTML = TEXT_SHOW_GAME_DESCRIPTION; // PLUS
             // If the details are closed and the answers were expanded, collapse the answers
             const btnExpandAnswers = document.querySelector(
                `#resultsByPartyAnswers${i}collapse`
@@ -911,7 +911,7 @@ function addContentToFinetuningTab() {
       <div class='${positionButton} partyPositionToQuestion${i}' data-value="${
          arPartyPositions[partyPositionsRow]
       }"
-                              alt='${TEXT_ANSWER_PARTY} : ${positionText}' title='${TEXT_ANSWER_PARTY} : ${positionText}'>
+                              alt='${TEXT_ANSWER_GAME} : ${positionText}' title='${TEXT_ANSWER_GAME} : ${positionText}'>
                           ${positionIcon}
                       </div>
   </div>`;
@@ -1078,7 +1078,7 @@ function generateSectionResults(arResults) {
       document.querySelector("#infoHeading").innerHTML =
          `<h1>${TEXT_INFO_HEADING}</h1><h2>${TEXT_INFO_SUBHEADING}</h2>`;
 
-      document.querySelector("#infoText").innerHTML = textInfoBox;
+      document.querySelector("#infoText").innerHTML = TEXT_INFO_BOX;
    }
    function createNavigationBar() {
       function animateTabs(arTabs, oldActiveTab, newActiveTab) {

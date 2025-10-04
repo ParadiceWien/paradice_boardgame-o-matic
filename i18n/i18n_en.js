@@ -1,4 +1,20 @@
-// DEUTSCHE TEXTE http://www.mat-o-wahl.de
+// ENGLISH LABELS https://paradice.info
+
+// GLOBAL ATTRIBUTES
+const PAGE_TITLE = "BoardGame-O-Matic (beta)"
+const MAIN_LOGO_TITLE = "BoardGame-O-Matic Logo" // This is just used for the title attribute of the image, it is not displayed
+const MAIN_LOGO_TEXT_HTML = "Paradice<br><span class='stretch-text-en'>Boardgame-O-Matic</span>&nbsp;"
+const META_DESCRIPTION = "Answer the short questions and let the matching algorithm suggest your personal game highlights!"
+const TEXT_INFO_BOX = "Find all information under <a href='https://boardgame-o-matic.com/#faq' target='_blank'>https://boardgame-o-matic.com/#faq</a>"
+const TEXT_INFO_FILTER = "Set filters to get more precise suggestions.";
+const TEXT_INFO_PLAYER_COUNT_DESCRIPTION = "All games that cannot be played with any of the selected player numbers are hidden.";
+const TEXT_PLAYER_COUNT = "Number of players";
+
+// WELCOME PAGE
+const START_PAGE_HEADLINE = "BoardGame-O-Matic"
+const START_PAGE_SUBLINE = "Find your matching board games"
+const START_PAGE_DESCRIPTION = "Answer the short questions to find out which board games of our collection best match your preferences."
+
 
 // Buttons
 const TEXT_START = "Let's go!";
@@ -13,6 +29,76 @@ const ICON_SKIPPED = "No matter";
 const TEXT_SKIPPED = "No matter";
 const ICON_NO_DATA = "No data";
 const TEXT_NO_DATA = "No data";
+
+/*
+    #############################
+    ### QUESTIONNAIRE SECTION ###
+    #############################
+*/
+// #1
+const BUTTON_LABELS_QUESTION_No1 = [
+    "Super easy",
+    "Beginner-friendly",
+    "Moderate",
+    "Advanced",
+    "For experts"
+];
+// #2
+const BUTTON_LABELS_QUESTION_No2 = [
+   "Up to 45&nbsp;min",
+   "45&nbsp;&ndash;&nbsp;90&nbsp;min",
+   "90&nbsp;&ndash;&nbsp;120&nbsp;min",
+   "120&nbsp;&ndash;&nbsp;180&nbsp;min",
+   "More than 180&nbsp;min",
+];
+const BUTTON_ALT_TEXTS_QUESTION_No2 = [
+  "Up to 45 min",
+  "45 - 90 min",
+  "90 - 120 min",
+  "120 - 180 min",
+  "More than 180 min",
+];
+// #3
+const BUTTON_LABELS_QUESTION_No3 = [
+   "Cooperative<br><small>(All together against the game)</small>",
+   "Team-based / Semi-cooperative<br><small>(In teams against each other or 1 vs all)</small>",
+   "Competitive<br><small>(All against all)</small>",
+];
+const BUTTON_ALT_TEXTS_QUESTION_No3 = ["Cooperative", "Team-based", "Competitive"];
+// #4
+const BUTTON_LABELS_QUESTION_No4 = [
+   "Low conflict level",
+   "Moderate conflict level",
+   "High conflict level"
+];
+const DISCLAIMER_QUESTION_No4 = "You just indicated that you prefer cooperative games. Nevertheless, please answer (or skip) this question with regards to competitive and team-based games.";
+// #5
+const BUTTON_LABELS_QUESTION_No5 = [
+   "No text",
+   "Little text",
+   "Some text",
+   "Lots of text",
+   "Massive text"
+];
+// #6
+const BUTTON_LABELS_QUESTION_No6 = [
+    "≤ 2 years old",
+    "3 - 5 years old",
+    "5 - 10 years old",
+    "10 - 20 years old",
+    "> 20 years old"
+];
+const BUTTON_ALT_TEXTS_QUESTION_No6 = [
+    "Less than 3 years old",
+    "3 - 5 years old",
+    "5 - 10 years old",
+    "10 - 20 years old",
+    "More than 20 years old"
+];
+
+
+// not nice, but the labels/translations shouldn't have any dependencies to other files
+const privacyExternalPageLink = "https://www.paradice.wien/datenschutz";
 
 // Statistic
 const TEXT_ALLOW_STATISTIC_TITLE = "Before you see your results...";
@@ -46,10 +132,10 @@ const TEXT_LINK_TO_EXTERNAL_PAGE =
 const TEXT_FINETUNING_HEADING = "Finetuning";
 const TEXT_FINETUNING_SUBHEADING =
    "<ul style='text-align: left; font-size: 80%;'><li>Change your answers and weightings</li><li>Check out the values of your matching board games for each question</li></ul>";
-const TEXT_SHOW_PARTY_DESCRIPTION = `<i class='bx bx-plus bx-sm' ></i> Show details`;
-const TEXT_HIDE_PARTY_DESCRIPTION = `<i class='bx bx-minus bx-sm' ></i> Hide details`;
-const TEXT_SHOW_PARTY_ANSWERS = `<i class='bx bx-plus bx-sm' ></i> Show answers to questions`;
-const TEXT_HIDE_PARTY_ANSWERS = `<i class='bx bx-minus bx-sm' ></i> Hide answers`;
+const TEXT_SHOW_GAME_DESCRIPTION = `<i class='bx bx-plus bx-sm' ></i> Show details`;
+const TEXT_HIDE_GAME_DESCRIPTION = `<i class='bx bx-minus bx-sm' ></i> Hide details`;
+const TEXT_SHOW_GAME_ANSWERS = `<i class='bx bx-plus bx-sm' ></i> Show answers to questions`;
+const TEXT_HIDE_GAME_ANSWERS = `<i class='bx bx-minus bx-sm' ></i> Hide answers`;
 const TEXT_SHOW_THESIS_ANSWERS =
    "<i class='bx bx-plus bx-sm' ></i> Show values of board games";
 const TEXT_HIDE_THESIS_ANSWERS =
@@ -64,11 +150,11 @@ const TEXT_INFO_HEADING =
 const TEXT_INFO_SUBHEADING = "";
 // The following words may be used as ALT-Text or headers on the results-page
 const TEXT_QUESTION = "Question";
-const TEXT_POSITION_PARTY = "Position of the game";
-const TEXT_ANSWER_PARTY = "Answer of the game";
+const TEXT_POSITION_GAME = "Position of the game";
+const TEXT_ANSWER_GAME = "Answer of the game";
 const TEXT_ANSWER_USER = "Your answer";
 const TEXT_IMAGE = "Image";
-const TEXT_PARTY = "Board game";
+const TEXT_GAME = "Board game";
 const TEXT_ANSWER_NORMAL = "Question is single-weighted";
 const TEXT_ANSWER_DOUBLE = "Question is double-weighted";
 

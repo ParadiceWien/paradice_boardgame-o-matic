@@ -252,7 +252,7 @@ function copyPermalinkAndShowExplanation(type) {
    if (type === "share") {
       try {
          navigator.share({
-            title: descriptionHeading1,
+            title: START_PAGE_HEADLINE,
             text: MESSAGE_SHARE_VIA_WEB_SHARE_API,
             url: permalinkUrl,
          });
