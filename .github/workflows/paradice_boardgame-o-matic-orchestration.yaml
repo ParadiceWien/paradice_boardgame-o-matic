@@ -24,7 +24,7 @@ jobs:
         with:
           api-key: ${{ secrets.IONOS_API_KEY }}
           service-host: api-eu.ionos.space
-          project-id: d32ec449-efa0-4d40-8be7-84ea66a5214e
+          project-id: df9caebf-e4ac-4ca7-8c0c-ce324a69bc47
           action: retrieve-info
 
 
@@ -50,6 +50,6 @@ jobs:
         with:
           api-key: ${{ secrets.IONOS_API_KEY }}
           service-host: api-eu.ionos.space
-          project-id: d32ec449-efa0-4d40-8be7-84ea66a5214e
+          project-id: df9caebf-e4ac-4ca7-8c0c-ce324a69bc47
           branch-id: ${{ needs.retrieve-project.outputs.branch-id }}
           action: dispatch-deployments
